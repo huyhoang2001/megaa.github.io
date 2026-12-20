@@ -66,7 +66,7 @@ describe("Power history persistence migration",()=>{
   });
   it("accepts positive safe-integer candidate pool sizes without a fixed upper cap",()=>{
     const settings=mergeSettings();
-    expect(settings.candidatePoolSize).toBe(14);
+    expect(settings.candidatePoolSize).toBe(21);
     for(const candidatePoolSize of [1,19,1000,Number.MAX_SAFE_INTEGER])expect(validSettings({...settings,candidatePoolSize})).toBe(true);
     for(const candidatePoolSize of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1,Infinity])expect(validSettings({...settings,candidatePoolSize})).toBe(false);
   });
@@ -105,5 +105,17 @@ describe("Power history persistence migration",()=>{
       useLotteryStore.getState().setSelectedGame("mega645");
       expect(useLotteryStore.getState().dashboardFilters.period).toBe("last100");
     }finally{useLotteryStore.setState(original);}
+  });
+});
+
+describe("per-game default settings",()=>{
+  it("applies the spec'd pool size, min sum and overlap for each game",()=>{
+    const {gameSettings}=useLotteryStore.getState();
+    const pick=(s:typeof gameSettings.mega645)=>[s.candidatePoolSize,s.minTotal,s.maxCombinationOverlap,s.recentDrawCooldown.includeBonus];
+    expect(pick(gameSettings.mega645)).toEqual([21,89,4,false]);
+    expect(pick(gameSettings.power655)).toEqual([25,108,4,true]);
+    expect(pick(gameSettings.lotto535)).toEqual([16,58,3,false]);
+    expect(gameSettings.power655.recentDrawCooldown.mode).toBe("soft");
+    expect(gameSettings.lotto535.allowedParity).toEqual(["3/2","2/3","4/1","1/4"]);
   });
 });

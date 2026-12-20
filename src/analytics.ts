@@ -315,7 +315,7 @@ export function scoreCandidateCombinations(numberSets:number[][],singles:SingleN
     chance:subsetScore(x.totalCount,1),
     pick:clamp(x.pickScore-(cooldown?.mode==="soft"&&cooldown.numbers.has(x.number)?cooldown.softPenalty:0)),
   }]));
-  const pairMap = new Map(pairs.map(x => [x.key, x]));
+  const pairCountByNumbers=new Map(pairs.map(x=>[Math.min(x.a,x.b)*1000+Math.max(x.a,x.b),x.count]));
   const w = settings.comboWeightsV2??{single:38,pair:28,gap:18,structure:10,novelty:6};
   // inverted index: number -> draw indices, so overlap is counted without scanning every draw per candidate
   const drawsByNumber=new Map<number,number[]>(),overlap=new Uint8Array(history.length);
@@ -329,9 +329,9 @@ export function scoreCandidateCombinations(numberSets:number[][],singles:SingleN
     const root = digitalRoot(total);
     const evenCount = numbers.filter(n => n % 2 === 0).length;
     const insideCount = numbers.filter(n => insideSet.has(n)).length;
-    const candidatePairs=combinations(numbers,2);
-    const pairCountsOfCandidate=candidatePairs.map(pair=>pairMap.get([...pair].sort((a,b)=>a-b).map(pad).join("-"))?.count??0);
-    const pairScore = pairCountsOfCandidate.reduce((sum, count) => sum+subsetScore(count,2), 0) / candidatePairs.length;
+    const pairCountsOfCandidate:number[]=[];
+    for(let i=0;i<numbers.length;i++)for(let j=i+1;j<numbers.length;j++)pairCountsOfCandidate.push(pairCountByNumbers.get(Math.min(numbers[i],numbers[j])*1000+Math.max(numbers[i],numbers[j]))??0);
+    const pairScore = pairCountsOfCandidate.reduce((sum, count) => sum+subsetScore(count,2), 0) / pairCountsOfCandidate.length;
     const singleScore = numbers.reduce((sum, n) => {
       const item=singleMap.get(n);
       return sum+(item?.chance===undefined?50:.55*item.chance+.45*item.pick);
@@ -347,7 +347,7 @@ export function scoreCandidateCombinations(numberSets:number[][],singles:SingleN
     const noveltyScore=history.length?clamp(100-.85*maxHistoricalOverlap/drawSize*100):100;
     const proposalScore=weightedAverage([singleScore,pairScore,gapScore,structureScore,noveltyScore],[w.single,w.pair,w.gap,w.structure,w.novelty]);
     const totalScore=calibrateProposalScore(proposalScore);
-    const averagePairSupport=pairCountsOfCandidate.reduce((sum,count)=>sum+count,0)/Math.max(1,candidatePairs.length);
+    const averagePairSupport=pairCountsOfCandidate.reduce((sum,count)=>sum+count,0)/Math.max(1,pairCountsOfCandidate.length);
     const dataSupport:Confidence=observedDraws>=80&&averagePairSupport>=4?"HIGH":observedDraws>=40?"MEDIUM":"LOW";
     const confidence:Confidence=dataSupport;
     return { numbers, total, digitalRoot: root, evenCount, oddCount: drawSize-evenCount, insideCount, outsideCount: drawSize-insideCount, singleScore, pairScore, gapScore, structureScore, noveltyScore,maxHistoricalOverlap,totalScore,confidence,dataSupport,valid };
@@ -456,37 +456,46 @@ export function generateCandidateUniverse(singles: SingleNumberStats[], pairs: P
 export function selectPortfolio(allCandidates:CandidateCombination[],settings:AnalysisSettings,count=Math.max(20,settings.topCombinationCount),allowRelaxedOverlap=true):CandidateCombination[]{
   const candidates=[...allCandidates].sort((a,b)=>b.totalScore-a.totalScore||a.numbers.join("-").localeCompare(b.numbers.join("-")));
   const selected:CandidateCombination[]=[];
-  const nextLimit=()=>Math.min(settings.maxCombinationOverlap,selected.length<5?2:selected.length<10?3:settings.maxCombinationOverlap);
-  const feasible=(filter:(candidate:CandidateCombination)=>boolean=()=>true)=>candidates.filter(candidate=>!selected.includes(candidate)&&filter(candidate)&&selected.every(existing=>candidate.numbers.filter(number=>existing.numbers.includes(number)).length<=nextLimit()));
-  const pickByUtility=(items:CandidateCombination[])=>{
-    const used=new Set(selected.flatMap(item=>item.numbers));
-    return items.reduce((best,candidate)=>{
-      const utility=candidate.totalScore+10*candidate.numbers.filter(number=>!used.has(number)).length-9*mean(selected.map(existing=>candidate.numbers.filter(number=>existing.numbers.includes(number)).length));
-      const bestUtility=best.totalScore+10*best.numbers.filter(number=>!used.has(number)).length-9*mean(selected.map(existing=>best.numbers.filter(number=>existing.numbers.includes(number)).length));
-      return utility>bestUtility?candidate:best;
-    });
+  // overlap with the chosen set is kept per candidate and updated on each pick, instead of rescanning every pair on every pass
+  const maxOverlap=new Uint8Array(candidates.length),sumOverlap=new Uint16Array(candidates.length),isSelected=new Uint8Array(candidates.length),used=new Set<number>();
+  const overlapOf=(a:number[],b:number[])=>{let c=0;for(const number of a)if(b.includes(number))c++;return c;};
+  const pick=(index:number,extra?:Partial<CandidateCombination>)=>{
+    const chosen=candidates[index];
+    isSelected[index]=1;selected.push(extra?{...chosen,...extra}:chosen);chosen.numbers.forEach(number=>used.add(number));
+    for(let other=0;other<candidates.length;other++){const overlap=overlapOf(candidates[other].numbers,chosen.numbers);sumOverlap[other]+=overlap;if(overlap>maxOverlap[other])maxOverlap[other]=overlap;}
   };
-  if(count>0&&candidates.length)selected.push(candidates[0]);
+  const nextLimit=()=>Math.min(settings.maxCombinationOverlap,selected.length<5?2:selected.length<10?3:settings.maxCombinationOverlap);
+  const options=(limit:number,filter:(candidate:CandidateCombination)=>boolean=()=>true)=>{const result:number[]=[];for(let index=0;index<candidates.length;index++)if(!isSelected[index]&&maxOverlap[index]<=limit&&filter(candidates[index]))result.push(index);return result;};
+  const pickByUtility=(indices:number[])=>{
+    let best=indices[0],bestUtility=-Infinity;
+    indices.forEach((index,position)=>{
+      const candidate=candidates[index];
+      const utility=candidate.totalScore+10*candidate.numbers.filter(number=>!used.has(number)).length-9*(selected.length?sumOverlap[index]/selected.length:0);
+      if(position===0||utility>bestUtility){best=index;bestUtility=utility;}
+    });
+    return best;
+  };
+  if(count>0&&candidates.length)pick(0);
   for(const parity of settings.allowedParity){
     if(selected.length>=count)break;
     if(selected.some(item=>`${item.evenCount}/${item.oddCount}`===parity))continue;
-    const options=feasible(item=>`${item.evenCount}/${item.oddCount}`===parity);
-    if(options.length)selected.push(pickByUtility(options));
+    const found=options(nextLimit(),item=>`${item.evenCount}/${item.oddCount}`===parity);
+    if(found.length)pick(pickByUtility(found));
   }
   while(selected.length<count){
-    const options=feasible();
-    if(!options.length)break;
-    selected.push(pickByUtility(options));
+    const found=options(nextLimit());
+    if(!found.length)break;
+    pick(pickByUtility(found));
   }
   while(selected.length<count){
-    const options=candidates.filter(candidate=>!selected.includes(candidate)&&selected.every(existing=>candidate.numbers.filter(number=>existing.numbers.includes(number)).length<=settings.maxCombinationOverlap));
-    if(!options.length)break;
-    selected.push(pickByUtility(options));
+    const found=options(settings.maxCombinationOverlap);
+    if(!found.length)break;
+    pick(pickByUtility(found));
   }
   if(allowRelaxedOverlap)while(selected.length<count){
-    const options=candidates.filter(candidate=>!selected.includes(candidate)&&selected.every(existing=>candidate.numbers.filter(number=>existing.numbers.includes(number)).length<=settings.maxCombinationOverlap+1));
-    if(!options.length)break;
-    selected.push({...pickByUtility(options),selectionReason:"relaxed-overlap"});
+    const found=options(settings.maxCombinationOverlap+1);
+    if(!found.length)break;
+    pick(pickByUtility(found),{selectionReason:"relaxed-overlap"});
   }
   return selected.map((item,index)=>({...item,rank:index+1}));
 }

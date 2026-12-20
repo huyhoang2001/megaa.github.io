@@ -40,7 +40,10 @@ const defaultDraws = history.draws as Draw[];
 const defaultPowerDraws = powerHistory.draws as Draw[];
 const defaultLottoDraws = lottoHistory.draws as Draw[];
 const defaultSettings = settingsJson as AnalysisSettings;
-const defaultLottoSettings={...defaultSettings,minTotal:35,candidatePoolSize:14,maxCombinationOverlap:3,allowedParity:["3/2","2/3"],allowedInsideOutside:["3/2","4/1","2/3"],recentDrawCooldown:{...defaultSettings.recentDrawCooldown,enabled:false}};
+const defaultPowerSettings={...defaultSettings,candidatePoolSize:25,minTotal:108,recentDrawCooldown:{...defaultSettings.recentDrawCooldown,mode:"soft" as const,includeBonus:true}};
+// Lotto cooldown stays disabled: the app forces it off for this game (hooks.ts, settings toggle).
+const defaultLottoSettings={...defaultSettings,minTotal:58,candidatePoolSize:16,maxCombinationOverlap:3,allowedParity:["3/2","2/3","4/1","1/4"],allowedInsideOutside:["3/2","4/1","2/3"],recentDrawCooldown:{...defaultSettings.recentDrawCooldown,mode:"soft" as const,enabled:false}};
+const gameDefaults={mega645:defaultSettings,power655:defaultPowerSettings,lotto535:defaultLottoSettings};
 const previousDefaultRoots=[[8,5,3,1],[1,2,3,4,5,6,7,8,9]];
 const previousDefaultParity=["3/3","4/2","2/4"];
 const selectablePeriods=new Set<DashboardFilters["period"]>(["last30","last50","last100","last1year","all"]);
@@ -106,7 +109,7 @@ export const useLotteryStore = create<State>()(persist((set) => ({
   selectedGame: "mega645",
   powerSuggestionMode:"standard",
   settings: defaultSettings,
-  gameSettings:{mega645:defaultSettings,power655:defaultSettings,lotto535:defaultLottoSettings},
+  gameSettings:gameDefaults,
   dashboardFilters: DEFAULT_FILTERS,
   gamePeriods:{mega645:DEFAULT_FILTERS.period,power655:DEFAULT_FILTERS.period,lotto535:DEFAULT_FILTERS.period},
   independentFilterConfig: DEFAULT_INDEPENDENT_FILTER,
@@ -116,9 +119,9 @@ export const useLotteryStore = create<State>()(persist((set) => ({
   addDraw: draw => set(s => {const key=s.selectedGame==="mega645"?"draws":s.selectedGame==="power655"?"powerDraws":"lottoDraws";return {[key]:[...s[key],draw].sort((a,b)=>a.date.localeCompare(b.date))};}),
   updateDraw: (id, draw) => set(s => {const key=s.selectedGame==="mega645"?"draws":s.selectedGame==="power655"?"powerDraws":"lottoDraws";return {[key]:s[key].map(d=>d.id===id?draw:d).sort((a,b)=>a.date.localeCompare(b.date))};}),
   removeDraw: id => set(s => {const key=s.selectedGame==="mega645"?"draws":s.selectedGame==="power655"?"powerDraws":"lottoDraws";return {[key]:s[key].filter(d=>d.id!==id)};}),
-  importData: data => set(s => {const {maxNumber,drawSize}=LOTTERY_GAMES[s.selectedGame];if(!validDraws(data.draws,s.selectedGame))throw new Error("Invalid draw history");const imported=mergeSettings(data.settings??s.settings,s.selectedGame==="lotto535"?defaultLottoSettings:defaultSettings);const settings=validSettings(imported,maxNumber,drawSize)?imported:s.settings;const gameSettings={...s.gameSettings,[s.selectedGame]:settings};const key=s.selectedGame==="mega645"?"draws":s.selectedGame==="power655"?"powerDraws":"lottoDraws";return {[key]:data.draws,settings,gameSettings};}),
+  importData: data => set(s => {const {maxNumber,drawSize}=LOTTERY_GAMES[s.selectedGame];if(!validDraws(data.draws,s.selectedGame))throw new Error("Invalid draw history");const imported=mergeSettings(data.settings??s.settings,gameDefaults[s.selectedGame]);const settings=validSettings(imported,maxNumber,drawSize)?imported:s.settings;const gameSettings={...s.gameSettings,[s.selectedGame]:settings};const key=s.selectedGame==="mega645"?"draws":s.selectedGame==="power655"?"powerDraws":"lottoDraws";return {[key]:data.draws,settings,gameSettings};}),
   resetData: () => set({ draws: defaultDraws, powerDraws:defaultPowerDraws,lottoDraws:defaultLottoDraws }),
-  resetSettings: () => set(s=>{const settings=s.selectedGame==="lotto535"?defaultLottoSettings:defaultSettings;return {settings,gameSettings:{...s.gameSettings,[s.selectedGame]:settings}};}),
+  resetSettings: () => set(s=>{const settings=gameDefaults[s.selectedGame];return {settings,gameSettings:{...s.gameSettings,[s.selectedGame]:settings}};}),
   updateSettings: settings => set(s => {const next={...s.settings,...settings},config=LOTTERY_GAMES[s.selectedGame];return validSettings(next,config.maxNumber,config.drawSize)?{settings:next,gameSettings:{...s.gameSettings,[s.selectedGame]:next}}:{};}),
   updateDashboardFilters: filters => set(s => ({ dashboardFilters: { ...s.dashboardFilters, ...filters },gamePeriods:filters.period?{...s.gamePeriods,[s.selectedGame]:filters.period}:s.gamePeriods })),
   updateIndependentFilterConfig: config => set(s => {const independentFilterConfig=normalizeFilterConfig({...s.independentFilterConfig,...config});return {independentFilterConfig,gameFilterConfigs:{...s.gameFilterConfigs,[s.selectedGame]:independentFilterConfig}};}),

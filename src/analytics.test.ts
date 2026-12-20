@@ -427,7 +427,7 @@ describe("analytics", () => {
   it("does not count every dense-rank tie as a Top 10 hit",()=>{
     const repeated=Array.from({length:51},(_,index)=>({id:String(index),date:`2026-01-${String(index+1).padStart(2,"0")}`,numbers:[1,2,3,4,5,6],jackpot:0} as Draw));
     repeated[50]={...repeated[50],numbers:[40,41,42,43,44,45]};
-    const result=runRollingBacktest(repeated,DEFAULT_SETTINGS,1);
+    const result=runRollingBacktest(repeated,{...DEFAULT_SETTINGS,backtestMinTrainingDraws:50},1);
     expect(result.rows[0].top10).toBe(0);
     expect(result.tieBreak).toBe("score desc, number asc");
   });

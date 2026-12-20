@@ -1,25 +1,74 @@
 {
-  "candidatePoolSize": 14,
-  "minTotal": 55,
-  "allowedDigitalRoots": [1, 3, 5, 6, 7, 8, 9],
-  "allowedParity": ["3/3", "4/2", "2/4", "5/1", "1/5"],
-  "allowedInsideOutside": ["4/2", "3/3"],
-  "singleWeights": { "frequency": 45, "gap": 25, "trend": 20, "inside": 10 },
-  "combinationWeights": { "single": 40, "pair": 25, "triple": 15, "structure": 20 },
+  "candidatePoolSize": 21,
+  "minTotal": 89,
+  "allowedDigitalRoots": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "allowedParity": [
+    "3/3",
+    "4/2",
+    "2/4",
+    "5/1",
+    "1/5"
+  ],
+  "allowedInsideOutside": [
+    "4/2",
+    "3/3"
+  ],
+  "singleWeights": {
+    "frequency": 45,
+    "gap": 25,
+    "trend": 20,
+    "inside": 10
+  },
+  "combinationWeights": {
+    "single": 40,
+    "pair": 25,
+    "triple": 15,
+    "structure": 20
+  },
   "maxCombinationOverlap": 4,
   "topCombinationCount": 12,
-  "weightedFrequencyHalfLife": 30,
-  "minPairSupport": 2,
+  "weightedFrequencyHalfLife": 15,
+  "minPairSupport": 3,
   "minTransitionSupport": 15,
   "frequencyZAlertThreshold": 2,
   "recentZAlertThreshold": 2,
   "gapPercentileAlertThreshold": 95,
   "gapZAlertThreshold": 2,
-  "consensusWeights": { "frequency": 25, "momentum": 25, "gap": 25, "association": 25 },
-  "singleScoreWeights": { "frequency": 35, "zScore": 25, "momentum": 20, "gap": 20 },
-  "comboWeightsV2": { "single": 38, "pair": 28, "gap": 18, "structure": 10, "novelty": 6 },
-  "backtestMinTrainingDraws": 50,
+  "consensusWeights": {
+    "frequency": 20,
+    "momentum": 35,
+    "gap": 15,
+    "association": 30
+  },
+  "singleScoreWeights": {
+    "frequency": 30,
+    "zScore": 20,
+    "momentum": 30,
+    "gap": 20
+  },
+  "comboWeightsV2": {
+    "single": 32,
+    "pair": 32,
+    "gap": 18,
+    "structure": 10,
+    "novelty": 8
+  },
+  "backtestMinTrainingDraws": 89,
   "minCompletedGaps": 4,
   "gapModelVersion": "legacy",
-  "recentDrawCooldown": { "enabled": true, "draws": 1, "mode": "hard", "includeBonus": false, "softPenalty": 25 }
+  "recentDrawCooldown": {
+    "enabled": true,
+    "draws": 1,
+    "mode": "hard",
+    "includeBonus": false,
+    "softPenalty": 25
+  }
 }
