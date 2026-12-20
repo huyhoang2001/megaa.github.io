@@ -1,11 +1,11 @@
 {
   "game": "power655",
-  "repository": "https://github.com/NhanAZ-Data/vietlott-research",
-  "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/draws/power655/all.csv",
-  "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/prizes/power655/all.csv",
-  "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/metadata/dataset-summary.json",
-  "sourceThrough": "2026-11-14",
-  "datasetUpdatedAt": "2026-11-19T12:55:50+00:00",
+  "repository": "https://github.com/NhanAZ-Data/vietlott-data-collector",
+  "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/power655/all.csv",
+  "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/power655/all.csv",
+  "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
+  "sourceThrough": "2026-12-17",
+  "datasetUpdatedAt": "2026-12-20T07:13:36+00:00",
   "draws": [
     {
       "id": "00001",
@@ -21366,6 +21366,216 @@
       "bonus": 51,
       "jackpot": 37641706500,
       "jackpot2": 3280675250
+    },
+    {
+      "id": "01425",
+      "date": "2026-11-17",
+      "numbers": [
+        6,
+        20,
+        36,
+        41,
+        49,
+        52
+      ],
+      "bonus": 34,
+      "jackpot": 40971513000,
+      "jackpot2": 3650653755
+    },
+    {
+      "id": "01426",
+      "date": "2026-11-19",
+      "numbers": [
+        3,
+        13,
+        21,
+        23,
+        38,
+        43
+      ],
+      "bonus": 16,
+      "jackpot": 42887095500,
+      "jackpot2": 3212842500
+    },
+    {
+      "id": "01427",
+      "date": "2026-11-21",
+      "numbers": [
+        7,
+        29,
+        44,
+        45,
+        50,
+        54
+      ],
+      "bonus": 39,
+      "jackpot": 45703076700,
+      "jackpot2": 3312886800
+    },
+    {
+      "id": "01428",
+      "date": "2026-11-24",
+      "numbers": [
+        36,
+        40,
+        43,
+        46,
+        50,
+        55
+      ],
+      "bonus": 15,
+      "jackpot": 49047689100,
+      "jackpot2": 3684510400
+    },
+    {
+      "id": "01429",
+      "date": "2026-11-26",
+      "numbers": [
+        14,
+        18,
+        24,
+        28,
+        34,
+        55
+      ],
+      "bonus": 32,
+      "jackpot": 51820878000,
+      "jackpot2": 3992642500
+    },
+    {
+      "id": "01430",
+      "date": "2026-11-28",
+      "numbers": [
+        4,
+        27,
+        37,
+        39,
+        42,
+        49
+      ],
+      "bonus": 23,
+      "jackpot": 54689862000,
+      "jackpot2": 3318776000
+    },
+    {
+      "id": "01431",
+      "date": "2026-12-01",
+      "numbers": [
+        13,
+        16,
+        38,
+        40,
+        49,
+        52
+      ],
+      "bonus": 30,
+      "jackpot": 58330702200,
+      "jackpot2": 3723313800
+    },
+    {
+      "id": "01432",
+      "date": "2026-12-03",
+      "numbers": [
+        2,
+        8,
+        9,
+        11,
+        28,
+        37
+      ],
+      "bonus": 19,
+      "jackpot": 60207450600,
+      "jackpot2": 3931841400
+    },
+    {
+      "id": "01433",
+      "date": "2026-12-05",
+      "numbers": [
+        8,
+        11,
+        17,
+        21,
+        25,
+        50
+      ],
+      "bonus": 38,
+      "jackpot": 63338488500,
+      "jackpot2": 3347893100
+    },
+    {
+      "id": "01434",
+      "date": "2026-12-08",
+      "numbers": [
+        2,
+        3,
+        5,
+        15,
+        34,
+        44
+      ],
+      "bonus": 29,
+      "jackpot": 66526149900,
+      "jackpot2": 3354184600
+    },
+    {
+      "id": "01435",
+      "date": "2026-12-10",
+      "numbers": [
+        3,
+        16,
+        37,
+        41,
+        43,
+        54
+      ],
+      "bonus": 9,
+      "jackpot": 69861112500,
+      "jackpot2": 3724736000
+    },
+    {
+      "id": "01436",
+      "date": "2026-12-12",
+      "numbers": [
+        3,
+        17,
+        39,
+        41,
+        42,
+        43
+      ],
+      "bonus": 49,
+      "jackpot": 72961602150,
+      "jackpot2": 4069234850
+    },
+    {
+      "id": "01437",
+      "date": "2026-12-15",
+      "numbers": [
+        4,
+        7,
+        12,
+        20,
+        34,
+        40
+      ],
+      "bonus": 39,
+      "jackpot": 76180778850,
+      "jackpot2": 4426921150
+    },
+    {
+      "id": "01438",
+      "date": "2026-12-17",
+      "numbers": [
+        14,
+        23,
+        39,
+        44,
+        53,
+        55
+      ],
+      "bonus": 24,
+      "jackpot": 80135882850,
+      "jackpot2": 4866377150
     }
   ]
 }

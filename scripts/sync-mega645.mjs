@@ -1,9 +1,9 @@
 import { writeFile } from "node:fs/promises";
 
-const repository="https://github.com/NhanAZ-Data/vietlott-research";
-const source="https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/draws/mega645/all.csv";
-const prizeSource="https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/prizes/mega645/all.csv";
-const metadataSource="https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/metadata/dataset-summary.json";
+const repository="https://github.com/NhanAZ-Data/vietlott-data-collector";
+const source="https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/mega645/all.csv";
+const prizeSource="https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/mega645/all.csv";
+const metadataSource="https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json";
 
 function parseCsv(text){
   const rows=[];

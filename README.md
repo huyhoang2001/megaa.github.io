@@ -119,7 +119,7 @@ Historical draws are bundled under `src/data/`:
 - `lotto535-history.json`
 - `default-settings.json`
 
-Source of truth for official results: [NhanAZ-Data/vietlott-research](https://github.com/NhanAZ-Data/vietlott-research/tree/main/datasets).
+Source of truth for official results: [NhanAZ-Data/vietlott-data-collector](https://github.com/NhanAZ-Data/vietlott-data-collector/tree/datasets/datasets/draws).
 
 ### Refresh data
 

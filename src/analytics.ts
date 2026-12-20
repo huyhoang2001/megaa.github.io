@@ -317,7 +317,9 @@ export function scoreCandidateCombinations(numberSets:number[][],singles:SingleN
   }]));
   const pairMap = new Map(pairs.map(x => [x.key, x]));
   const w = settings.comboWeightsV2??{single:38,pair:28,gap:18,structure:10,novelty:6};
-  const historySets=history.map(draw=>new Set(draw.numbers));
+  // inverted index: number -> draw indices, so overlap is counted without scanning every draw per candidate
+  const drawsByNumber=new Map<number,number[]>(),overlap=new Uint8Array(history.length);
+  history.forEach((draw,index)=>draw.numbers.forEach(n=>{const list=drawsByNumber.get(n);if(list)list.push(index);else drawsByNumber.set(n,[index]);}));
   const structures=structureHistory.map(draw=>calculateDrawStructure(draw,maxNumber,insideNumbers));
   const structureStats={mean:mean(structures.map(item=>item.sum)),stdDev:stdDev(structures.map(item=>item.sum))};
   const parityCounts=new Map<number,number>(),insideCounts=new Map<number,number>();
@@ -328,10 +330,8 @@ export function scoreCandidateCombinations(numberSets:number[][],singles:SingleN
     const evenCount = numbers.filter(n => n % 2 === 0).length;
     const insideCount = numbers.filter(n => insideSet.has(n)).length;
     const candidatePairs=combinations(numbers,2);
-    const pairScore = candidatePairs.reduce((sum, pair) => {
-      const stat=pairMap.get([...pair].sort((a,b)=>a-b).map(pad).join("-"));
-      return sum+subsetScore(stat?.count??0,2);
-    }, 0) / candidatePairs.length;
+    const pairCountsOfCandidate=candidatePairs.map(pair=>pairMap.get([...pair].sort((a,b)=>a-b).map(pad).join("-"))?.count??0);
+    const pairScore = pairCountsOfCandidate.reduce((sum, count) => sum+subsetScore(count,2), 0) / candidatePairs.length;
     const singleScore = numbers.reduce((sum, n) => {
       const item=singleMap.get(n);
       return sum+(item?.chance===undefined?50:.55*item.chance+.45*item.pick);
@@ -342,11 +342,12 @@ export function scoreCandidateCombinations(numberSets:number[][],singles:SingleN
     const insideScore=structures.length?100*(insideCounts.get(insideCount)??0)/structures.length:50;
     const structureScore=.5*sumScore+.3*parityScore+.2*insideScore;
     const valid = total >= settings.minTotal && settings.allowedDigitalRoots.includes(root) && settings.allowedParity.includes(`${evenCount}/${drawSize-evenCount}`) && settings.allowedInsideOutside.includes(`${insideCount}/${drawSize-insideCount}`);
-    const maxHistoricalOverlap=historySets.length?Math.max(...historySets.map(draw=>numbers.reduce((count,number)=>count+Number(draw.has(number)),0))):0;
+    overlap.fill(0);let maxHistoricalOverlap=0;
+    for(const number of numbers)for(const index of drawsByNumber.get(number)??[])if(++overlap[index]>maxHistoricalOverlap)maxHistoricalOverlap=overlap[index];
     const noveltyScore=history.length?clamp(100-.85*maxHistoricalOverlap/drawSize*100):100;
     const proposalScore=weightedAverage([singleScore,pairScore,gapScore,structureScore,noveltyScore],[w.single,w.pair,w.gap,w.structure,w.novelty]);
     const totalScore=calibrateProposalScore(proposalScore);
-    const averagePairSupport=candidatePairs.reduce((sum,pair)=>sum+(pairMap.get([...pair].sort((a,b)=>a-b).map(pad).join("-"))?.count??0),0)/Math.max(1,candidatePairs.length);
+    const averagePairSupport=pairCountsOfCandidate.reduce((sum,count)=>sum+count,0)/Math.max(1,candidatePairs.length);
     const dataSupport:Confidence=observedDraws>=80&&averagePairSupport>=4?"HIGH":observedDraws>=40?"MEDIUM":"LOW";
     const confidence:Confidence=dataSupport;
     return { numbers, total, digitalRoot: root, evenCount, oddCount: drawSize-evenCount, insideCount, outsideCount: drawSize-insideCount, singleScore, pairScore, gapScore, structureScore, noveltyScore,maxHistoricalOverlap,totalScore,confidence,dataSupport,valid };

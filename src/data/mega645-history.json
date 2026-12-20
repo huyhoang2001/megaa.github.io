@@ -1,12 +1,12 @@
 {
   "version": 2,
   "game": "mega645",
-  "repository": "https://github.com/NhanAZ-Data/vietlott-research",
-  "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/draws/mega645/all.csv",
-  "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/prizes/mega645/all.csv",
-  "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-research/main/datasets/metadata/dataset-summary.json",
-  "sourceThrough": "2026-11-15",
-  "datasetUpdatedAt": "2026-11-19T12:55:50+00:00",
+  "repository": "https://github.com/NhanAZ-Data/vietlott-data-collector",
+  "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/mega645/all.csv",
+  "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/mega645/all.csv",
+  "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
+  "sourceThrough": "2026-12-16",
+  "datasetUpdatedAt": "2026-12-20T07:13:36+00:00",
   "draws": [
     {
       "id": "00001",
@@ -20664,6 +20664,175 @@
         44
       ],
       "jackpot": 13789728500
+    },
+    {
+      "id": "01590",
+      "date": "2026-11-18",
+      "numbers": [
+        6,
+        18,
+        20,
+        27,
+        29,
+        32
+      ],
+      "jackpot": 15755539500
+    },
+    {
+      "id": "01591",
+      "date": "2026-11-20",
+      "numbers": [
+        2,
+        10,
+        12,
+        28,
+        30,
+        32
+      ],
+      "jackpot": 17590778000
+    },
+    {
+      "id": "01592",
+      "date": "2026-11-22",
+      "numbers": [
+        1,
+        13,
+        14,
+        18,
+        23,
+        39
+      ],
+      "jackpot": 19658014000
+    },
+    {
+      "id": "01593",
+      "date": "2026-11-25",
+      "numbers": [
+        1,
+        13,
+        16,
+        23,
+        24,
+        38
+      ],
+      "jackpot": 22004635500
+    },
+    {
+      "id": "01594",
+      "date": "2026-11-27",
+      "numbers": [
+        5,
+        23,
+        27,
+        35,
+        38,
+        45
+      ],
+      "jackpot": 24014533000
+    },
+    {
+      "id": "01595",
+      "date": "2026-11-29",
+      "numbers": [
+        2,
+        15,
+        31,
+        36,
+        43,
+        44
+      ],
+      "jackpot": 26210433500
+    },
+    {
+      "id": "01596",
+      "date": "2026-12-02",
+      "numbers": [
+        4,
+        15,
+        29,
+        36,
+        39,
+        40
+      ],
+      "jackpot": 28624521500
+    },
+    {
+      "id": "01597",
+      "date": "2026-12-04",
+      "numbers": [
+        13,
+        23,
+        30,
+        32,
+        33,
+        40
+      ],
+      "jackpot": 31440357500
+    },
+    {
+      "id": "01598",
+      "date": "2026-12-06",
+      "numbers": [
+        14,
+        26,
+        27,
+        29,
+        30,
+        39
+      ],
+      "jackpot": 36187252500
+    },
+    {
+      "id": "01599",
+      "date": "2026-12-09",
+      "numbers": [
+        20,
+        22,
+        30,
+        33,
+        34,
+        44
+      ],
+      "jackpot": 41570628000
+    },
+    {
+      "id": "01600",
+      "date": "2026-12-11",
+      "numbers": [
+        3,
+        8,
+        9,
+        13,
+        15,
+        38
+      ],
+      "jackpot": 46646799500
+    },
+    {
+      "id": "01601",
+      "date": "2026-12-13",
+      "numbers": [
+        15,
+        29,
+        33,
+        37,
+        42,
+        43
+      ],
+      "jackpot": 52140259500
+    },
+    {
+      "id": "01602",
+      "date": "2026-12-16",
+      "numbers": [
+        7,
+        14,
+        20,
+        33,
+        37,
+        38
+      ],
+      "jackpot": 13643813000
     }
   ]
 }

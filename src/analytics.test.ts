@@ -283,8 +283,8 @@ describe("analytics", () => {
   });
   it("loads valid Power 6/55 history with a distinct bonus number",()=>{
     const power=powerHistory.draws as Draw[];
-    expect(powerHistory.repository).toBe("https://github.com/NhanAZ-Data/vietlott-research");
-    expect(powerHistory.source).toContain("NhanAZ-Data/vietlott-research/main/datasets/draws/power655/all.csv");
+    expect(powerHistory.repository).toBe("https://github.com/NhanAZ-Data/vietlott-data-collector");
+    expect(powerHistory.source).toContain("NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/power655/all.csv");
     expect(power.length).toBeGreaterThan(1400);
     expect(power.map(draw=>draw.date)).toEqual([...power.map(draw=>draw.date)].sort());
     expect(power.at(-1)?.date).toBe(powerHistory.sourceThrough);
