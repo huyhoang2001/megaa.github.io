@@ -5,7 +5,7 @@
   "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/power655/all.csv",
   "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
   "sourceThrough": "2026-12-17",
-  "datasetUpdatedAt": "2026-12-22T03:51:44+00:00",
+  "datasetUpdatedAt": "2026-12-22T10:55:26+00:00",
   "draws": [
     {
       "id": "00001",
