@@ -6,7 +6,7 @@
   "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/mega645/all.csv",
   "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
   "sourceThrough": "2026-12-20",
-  "datasetUpdatedAt": "2026-12-23T19:56:37+00:00",
+  "datasetUpdatedAt": "2026-12-24T03:10:32+00:00",
   "draws": [
     {
       "id": "00001",
