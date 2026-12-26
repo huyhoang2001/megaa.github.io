@@ -4,8 +4,8 @@
   "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/lotto535/all.csv",
   "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/lotto535/all.csv",
   "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
-  "sourceThrough": "2026-12-24",
-  "datasetUpdatedAt": "2026-12-25T13:35:46+00:00",
+  "sourceThrough": "2026-12-25",
+  "datasetUpdatedAt": "2026-12-26T12:53:46+00:00",
   "draws": [
     {
       "id": "00001",
@@ -14136,6 +14136,45 @@
         33
       ],
       "bonus": 8,
+      "jackpot": 0
+    },
+    {
+      "id": "01088",
+      "date": "2026-12-24",
+      "numbers": [
+        1,
+        4,
+        5,
+        9,
+        20
+      ],
+      "bonus": 9,
+      "jackpot": 0
+    },
+    {
+      "id": "01089",
+      "date": "2026-12-25",
+      "numbers": [
+        1,
+        20,
+        26,
+        29,
+        30
+      ],
+      "bonus": 4,
+      "jackpot": 0
+    },
+    {
+      "id": "01090",
+      "date": "2026-12-25",
+      "numbers": [
+        5,
+        7,
+        12,
+        28,
+        34
+      ],
+      "bonus": 12,
       "jackpot": 0
     }
   ]
