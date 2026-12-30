@@ -5,8 +5,8 @@
   "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/mega645/all.csv",
   "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/mega645/all.csv",
   "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
-  "sourceThrough": "2026-12-25",
-  "datasetUpdatedAt": "2026-12-30T03:29:24+00:00",
+  "sourceThrough": "2026-12-27",
+  "datasetUpdatedAt": "2026-12-30T14:07:43+00:00",
   "draws": [
     {
       "id": "00001",
@@ -20885,6 +20885,19 @@
         39
       ],
       "jackpot": 21251185000
+    },
+    {
+      "id": "01607",
+      "date": "2026-12-27",
+      "numbers": [
+        12,
+        17,
+        29,
+        31,
+        41,
+        42
+      ],
+      "jackpot": 23449764000
     }
   ]
 }
