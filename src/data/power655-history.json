@@ -4,8 +4,8 @@
   "source": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/draws/power655/all.csv",
   "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/power655/all.csv",
   "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
-  "sourceThrough": "2026-12-26",
-  "datasetUpdatedAt": "2026-12-31T03:38:43+00:00",
+  "sourceThrough": "2026-12-29",
+  "datasetUpdatedAt": "2026-12-31T14:22:43+00:00",
   "draws": [
     {
       "id": "00001",
@@ -21636,6 +21636,21 @@
       "bonus": 46,
       "jackpot": 102002808000,
       "jackpot2": 7296035500
+    },
+    {
+      "id": "01443",
+      "date": "2026-12-29",
+      "numbers": [
+        14,
+        17,
+        25,
+        44,
+        46,
+        49
+      ],
+      "bonus": 34,
+      "jackpot": 112687420350,
+      "jackpot2": 8483214650
     }
   ]
 }
