@@ -5,7 +5,7 @@
   "prizeSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/prizes/lotto535/all.csv",
   "metadataSource": "https://raw.githubusercontent.com/NhanAZ-Data/vietlott-data-collector/datasets/datasets/metadata/dataset-summary.json",
   "sourceThrough": "2027-01-01",
-  "datasetUpdatedAt": "2027-01-01T19:20:40+00:00",
+  "datasetUpdatedAt": "2027-01-02T03:20:05+00:00",
   "draws": [
     {
       "id": "00001",
